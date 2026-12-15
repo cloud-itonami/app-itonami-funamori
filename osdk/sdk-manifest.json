@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-funamori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiFunamori",
+  "ontologySha256": "8374189599b65bbe81d310a3f6d821358de7d6d86f9c99a8f150b46c7cb4aa84",
+  "ontologyMetadataSha256": "f9f7fbb7b8a606d6d587751f1a279f35ee2e8c476665868d5d1183ba55c616a6",
+  "sdkTreeSha256": "e85ad0aec6c82fed8fd1e5743fe28e1abfce89fee4f9b328986eae539d99c8b7",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "35879d5b804d5ae413fe10b711fb2e48a1772ed053b99a1024f71e2b897381be"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4e8bcfa2da61d1b304fa565f79922cfa3713b1f0ec9fff9cac8ceed608f77ee7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ea85e5fb1266d112d790b41298f7befd03ff4ba0a858a03e4747002bc8b90b4e"
+    },
+    {
+      "path": "sdk/ontology/actions/attestMembrane.ts",
+      "sha256": "c1fc308124d038538b9af17a10a3d49b42aa212068de2bd4289c46732fe817f8"
+    },
+    {
+      "path": "sdk/ontology/actions/commissionStack.ts",
+      "sha256": "caea9d8f0ae7ad4f6a012b19cdd36733a18dd55569d56879828211d22fee24c0"
+    },
+    {
+      "path": "sdk/ontology/actions/conductReview.ts",
+      "sha256": "b983944b86e283a9f4bd79079653a665f06670ab0ca5474709b38b99a29eaf5e"
+    },
+    {
+      "path": "sdk/ontology/actions/connectPlantGrid.ts",
+      "sha256": "ccdc706894fb77f5c804d21a2e09227a8a6a3dada4df74fac47a12870bda1db2"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateDesignMargin.ts",
+      "sha256": "026442525f9605c83f8d65c6a18ddb742d70604e2263f68a2ae43622e8c02613"
+    },
+    {
+      "path": "sdk/ontology/actions/qualifySite.ts",
+      "sha256": "9f19d6f05abeef2b5ce3e2c2b1f1612cc67c75009233ec917513bfc9324b08c9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "495fb70c3a7d8b8e2cdda8c30c0892f36c420b348cd1a1a6df79b0000044e030"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6eef8741a0fdffe2ec8f1849b5b544642f136b30735c38ffb937fd3fb9282b22"
+    },
+    {
+      "path": "sdk/ontology/objects/DesignMarginRecord.ts",
+      "sha256": "fb0d8c11d64a2bc3d7dd5d6980bf0352ee92a9fb1f1c2313a85ae997e20dc3f6"
+    },
+    {
+      "path": "sdk/ontology/objects/MembraneAttestation.ts",
+      "sha256": "56d07d714ad6acb39b9d3fc21c7329a5375e9c97596d0a31505f86dcb8eedc41"
+    },
+    {
+      "path": "sdk/ontology/objects/PlantFacility.ts",
+      "sha256": "62c7e130f0159c2b682288d1a7cc064ccb84891f3963e13750649bd2991c6198"
+    },
+    {
+      "path": "sdk/ontology/objects/SalinityGradientReview.ts",
+      "sha256": "21190f7d6cd93b5b9e81bf30aea93a9b510265dfd7d16e6ff3688c6c6c154f61"
+    },
+    {
+      "path": "sdk/ontology/objects/SiteQualification.ts",
+      "sha256": "fefe02bd413044234e352c8aa0f7c028bdadf874bdd1a9251041643d497185de"
+    },
+    {
+      "path": "sdk/ontology/objects/StackAssembly.ts",
+      "sha256": "542956b11ae01b555b4f54f5eac848b44b3aba8d2fb7acfa0768c0f6b10df716"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
