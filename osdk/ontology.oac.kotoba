@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-funamori
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.funamorisalinitygradient.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-funamori")
+  (:iri-base "https://itonami.cloud/ns/funamori-salinity-gradient#")
+
+  (class :funamori-salinity-gradient/MembraneAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:funamori-salinity-gradient/DomainGovernedArtifact])
+    (:primary-key :funamori-salinity-gradient/entityId)
+    (:required [:funamori-salinity-gradient/entityId :funamori-salinity-gradient/membraneType :funamori-salinity-gradient/waterPermeability :funamori-salinity-gradient/saltRejectionPercent :funamori-salinity-gradient/attestationTimestamp :funamori-salinity-gradient/adrCompliant])
+    (:invariant "adrCompliant must be true if and only if waterPermeability and saltRejectionPercent fall within ADR constitutional bounds.")
+    (:meaning "Constitutional gatekeeper for membrane compliance under ADR-2605265600."))
+
+  (class :funamori-salinity-gradient/SiteQualification
+    (:extends [:kotoba/Resource])
+    (:implements [:funamori-salinity-gradient/DomainGovernedArtifact])
+    (:primary-key :funamori-salinity-gradient/entityId)
+    (:required [:funamori-salinity-gradient/entityId :funamori-salinity-gradient/siteName :funamori-salinity-gradient/drawSalinityGl :funamori-salinity-gradient/feedSalinityGl :funamori-salinity-gradient/totalMembraneAreaM2 :funamori-salinity-gradient/qualificationTimestamp])
+    (:invariant "drawSalinityGL must exceed feedSalinityGL to produce a positive Gibbs free energy differential.")
+    (:meaning "Hydrological authority establishing source-pair salinity gradient for power generation."))
+
+  (class :funamori-salinity-gradient/StackAssembly
+    (:extends [:kotoba/Resource])
+    (:implements [:funamori-salinity-gradient/DomainGovernedArtifact])
+    (:primary-key :funamori-salinity-gradient/entityId)
+    (:required [:funamori-salinity-gradient/entityId :funamori-salinity-gradient/stackType :funamori-salinity-gradient/moduleCount :funamori-salinity-gradient/powerDensityWperM2 :funamori-salinity-gradient/commissionedTimestamp :funamori-salinity-gradient/operational])
+    (:invariant "powerDensityWPerM2 must be within the range defined by the stackType (PRO: 1-3, RED: 0.5-2).")
+    (:meaning "Physical embodiment of membrane modules converting salinity gradient to electrical power."))
+
+  (class :funamori-salinity-gradient/SalinityGradientReview
+    (:extends [:kotoba/Resource])
+    (:implements [:funamori-salinity-gradient/DomainGovernedArtifact])
+    (:primary-key :funamori-salinity-gradient/entityId)
+    (:required [:funamori-salinity-gradient/entityId :funamori-salinity-gradient/reviewType :funamori-salinity-gradient/gibbsFreeEnergyKj :funamori-salinity-gradient/designMarginPercent :funamori-salinity-gradient/reviewTimestamp :funamori-salinity-gradient/reviewerId])
+    (:invariant "designMarginPercent must be non-negative and review must reference a valid ADR identifier.")
+    (:meaning "Evaluative authority verifying design against constitutional throwing assertions."))
+
+  (class :funamori-salinity-gradient/PlantFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:funamori-salinity-gradient/DomainGovernedArtifact])
+    (:primary-key :funamori-salinity-gradient/entityId)
+    (:required [:funamori-salinity-gradient/entityId :funamori-salinity-gradient/facilityName :funamori-salinity-gradient/ratedCapacityKw :funamori-salinity-gradient/constructionTimestamp :funamori-salinity-gradient/gridConnected])
+    (:invariant "pass must be true if and only if marginValue does not exceed thresholdValue.")
+    (:meaning "Executable constraint record encoding constitutional gates as throwing assertions."))
+
+  (class :funamori-salinity-gradient/DesignMarginRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:funamori-salinity-gradient/DomainGovernedArtifact])
+    (:primary-key :funamori-salinity-gradient/entityId)
+    (:required [:funamori-salinity-gradient/entityId :funamori-salinity-gradient/adrReference :funamori-salinity-gradient/marginValue :funamori-salinity-gradient/thresholdValue :funamori-salinity-gradient/evaluationTimestamp :funamori-salinity-gradient/pass])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Recorded design margin evaluation against ADR-2605265600 constitutional throwing assertions."))
+
+  (relation :funamori-salinity-gradient/siteHasMembraneAttestation
+    (:from :funamori-salinity-gradient/SiteQualification)
+    (:to :funamori-salinity-gradient/MembraneAttestation)
+    (:foreign-key :funamori-salinity-gradient/entityId))
+
+  (relation :funamori-salinity-gradient/siteQualifiesStack
+    (:from :funamori-salinity-gradient/SiteQualification)
+    (:to :funamori-salinity-gradient/StackAssembly)
+    (:foreign-key :funamori-salinity-gradient/entityId))
+
+  (relation :funamori-salinity-gradient/stackHostedByPlant
+    (:from :funamori-salinity-gradient/StackAssembly)
+    (:to :funamori-salinity-gradient/PlantFacility)
+    (:foreign-key :funamori-salinity-gradient/entityId))
+
+  (relation :funamori-salinity-gradient/reviewEvaluatesStack
+    (:from :funamori-salinity-gradient/SalinityGradientReview)
+    (:to :funamori-salinity-gradient/StackAssembly)
+    (:foreign-key :funamori-salinity-gradient/entityId))
+
+  (relation :funamori-salinity-gradient/reviewChecksDesignMargin
+    (:from :funamori-salinity-gradient/SalinityGradientReview)
+    (:to :funamori-salinity-gradient/DesignMarginRecord)
+    (:foreign-key :funamori-salinity-gradient/entityId))
+
+  (action :funamori-salinity-gradient/attest-membrane
+    (:target :funamori-salinity-gradient/MembraneAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a membrane attestation record with constitutional compliance verification."))
+
+  (action :funamori-salinity-gradient/qualify-site
+    (:target :funamori-salinity-gradient/SiteQualification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register or update a salinity-gradient power site qualification with source-pair hydrological parameters."))
+
+  (action :funamori-salinity-gradient/commission-stack
+    (:target :funamori-salinity-gradient/StackAssembly)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commission a new membrane stack assembly and set it operational."))
+
+  (action :funamori-salinity-gradient/conduct-review
+    (:target :funamori-salinity-gradient/SalinityGradientReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a salinity-gradient design review against ADR constitutional constraints."))
+
+  (action :funamori-salinity-gradient/evaluate-design-margin
+    (:target :funamori-salinity-gradient/DesignMarginRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compute and record a design margin evaluation against constitutional throwing assertions."))
+
+  (action :funamori-salinity-gradient/connect-plant-grid
+    (:target :funamori-salinity-gradient/PlantFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a plant facility as grid-connected after commissioning verification."))
+
+)
