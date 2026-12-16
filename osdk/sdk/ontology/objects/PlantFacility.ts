@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { SiteQualification } from './SiteQualification.js';
 import type { StackAssembly } from './StackAssembly.js';
+import type { SalinityGradientReview } from './SalinityGradientReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +19,7 @@ import type {
 
 export namespace PlantFacility {
   export type PropertyKeys =
-    | 'constructionTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -25,21 +27,26 @@ export namespace PlantFacility {
     | 'facilityName'
     | 'governanceStatus'
     | 'gridConnected'
+    | 'gridConnectionTimestamp'
+    | 'ontologyVerificationState'
     | 'ratedCapacityKw'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly plantFacility: $SingleLinkAccessor<StackAssembly>;
+    readonly hostingPlant: $SingleLinkAccessor<StackAssembly>;
+    readonly qualifyingSites: $SingleLinkAccessor<SiteQualification>;
+    readonly reviews: $SingleLinkAccessor<SalinityGradientReview>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConstructionTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly constructionTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +92,27 @@ export namespace PlantFacility {
     /**
      *   property status: active
      *
+     *   display name: 'GridConnectionTimestamp'
+     */
+    readonly gridConnectionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RatedCapacityKw'
      */
     readonly ratedCapacityKw: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +155,7 @@ export interface PlantFacility extends $ObjectTypeDefinition {
     strictProps: PlantFacility.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PlantFacility';
-    description: 'Physical plant facility record housing stack assemblies and supporting infrastructure for salinity-gradient power generation.';
+    description: 'Physical plant facility housing stack assemblies and grid interconnection, representing the operational power-generation site.';
     displayName: 'Plant Facility';
     icon: {
       type: 'blueprint';
@@ -139,13 +164,15 @@ export interface PlantFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      plantFacility: $ObjectMetadata.Link<StackAssembly, false>;
+      hostingPlant: $ObjectMetadata.Link<StackAssembly, false>;
+      qualifyingSites: $ObjectMetadata.Link<SiteQualification, false>;
+      reviews: $ObjectMetadata.Link<SalinityGradientReview, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +181,9 @@ export interface PlantFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConstructionTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      constructionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,27 @@ export interface PlantFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GridConnectionTimestamp'
+       */
+      gridConnectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RatedCapacityKw'
        */
       ratedCapacityKw: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

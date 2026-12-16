@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace qualifySite {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,23 +59,35 @@ export namespace qualifySite {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     qualificationTimestamp: {
       displayName: 'QualificationTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
+    qualified: {
+      displayName: 'Qualified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     siteName: {
       displayName: 'SiteName';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    totalMembraneAreaM2: {
-      displayName: 'TotalMembraneAreaM2';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace qualifySite {
   };
 
   /**
-   * Register or update a salinity-gradient power site qualification with source-pair hydrological parameters.
+   * Evaluate a river-sea source pair against ADR-2605265600 constitutional gates and mark the site as qualified or rejected.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly drawSalinityGl: ActionParam.PrimitiveType<'double'>;
@@ -103,11 +123,15 @@ export namespace qualifySite {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly qualificationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly siteName: ActionParam.PrimitiveType<'string'>;
+    readonly qualified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly totalMembraneAreaM2?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly siteName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace qualifySite {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register or update a salinity-gradient power site qualification with source-pair hydrological parameters.
+     * Evaluate a river-sea source pair against ADR-2605265600 constitutional gates and mark the site as qualified or rejected.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: qualifySite.Params,
@@ -132,12 +156,13 @@ export namespace qualifySite {
 }
 
 /**
- * Register or update a salinity-gradient power site qualification with source-pair hydrological parameters.
+ * Evaluate a river-sea source pair against ADR-2605265600 constitutional gates and mark the site as qualified or rejected.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} drawSalinityGl
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,16 +170,18 @@ export namespace qualifySite {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} feedSalinityGl
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [qualificationTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [qualified]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} siteName
- * @param {ActionParam.PrimitiveType<"double">} [totalMembraneAreaM2]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface qualifySite extends ActionDefinition<qualifySite.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'qualifySite';
-    description: 'Register or update a salinity-gradient power site qualification with source-pair hydrological parameters.';
+    description: 'Evaluate a river-sea source pair against ADR-2605265600 constitutional gates and mark the site as qualified or rejected.';
     displayName: 'Qualify Site';
     modifiedEntities: {
       SiteQualification: {

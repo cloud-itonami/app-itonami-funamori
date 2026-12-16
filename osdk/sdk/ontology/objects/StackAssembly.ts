@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SiteQualification } from './SiteQualification.js';
+import type { MembraneAttestation } from './MembraneAttestation.js';
 import type { PlantFacility } from './PlantFacility.js';
-import type { SalinityGradientReview } from './SalinityGradientReview.js';
+import type { DesignMarginRecord } from './DesignMarginRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +19,46 @@ import type {
 
 export namespace StackAssembly {
   export type PropertyKeys =
-    | 'commissionedTimestamp'
+    | 'canonicalTargetId'
+    | 'commissioned'
+    | 'commissionTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'moduleCount'
-    | 'operational'
-    | 'powerDensityWperM2'
-    | 'stackType'
+    | 'membraneCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stackId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly salinityGradientReview: $SingleLinkAccessor<SalinityGradientReview>;
-    readonly siteQualification: $SingleLinkAccessor<SiteQualification>;
-    readonly stackAssemblies: PlantFacility.ObjectSet;
+    readonly housedStacks: PlantFacility.ObjectSet;
+    readonly marginSubject: $SingleLinkAccessor<DesignMarginRecord>;
+    readonly membranes: $SingleLinkAccessor<MembraneAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionedTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionedTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Commissioned'
+     */
+    readonly commissioned: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommissionTimestamp'
+     */
+    readonly commissionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +92,27 @@ export namespace StackAssembly {
     /**
      *   property status: active
      *
-     *   display name: 'ModuleCount'
+     *   display name: 'MembraneCount'
      */
-    readonly moduleCount: $PropType['integer'] | undefined;
+    readonly membraneCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Operational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PowerDensityWperM2'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly powerDensityWperM2: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StackType'
+     *   display name: 'StackId'
      */
-    readonly stackType: $PropType['string'] | undefined;
+    readonly stackId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +155,7 @@ export interface StackAssembly extends $ObjectTypeDefinition {
     strictProps: StackAssembly.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StackAssembly';
-    description: 'Physical stack assembly record for RED or PRO membrane modules deployed at a qualified site.';
+    description: 'Physical stack assembly of membranes and spacers for a salinity-gradient power cell, tracking commissioning state.';
     displayName: 'Stack Assembly';
     icon: {
       type: 'blueprint';
@@ -150,15 +164,15 @@ export interface StackAssembly extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      salinityGradientReview: $ObjectMetadata.Link<SalinityGradientReview, false>;
-      siteQualification: $ObjectMetadata.Link<SiteQualification, false>;
-      stackAssemblies: $ObjectMetadata.Link<PlantFacility, true>;
+      housedStacks: $ObjectMetadata.Link<PlantFacility, true>;
+      marginSubject: $ObjectMetadata.Link<DesignMarginRecord, false>;
+      membranes: $ObjectMetadata.Link<MembraneAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +181,21 @@ export interface StackAssembly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionedTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Commissioned'
+       */
+      commissioned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommissionTimestamp'
+       */
+      commissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +229,27 @@ export interface StackAssembly extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModuleCount'
+       *   display name: 'MembraneCount'
        */
-      moduleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      membraneCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Operational'
+       *   display name: 'OntologyVerificationState'
        */
-      operational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PowerDensityWperM2'
+       *   display name: 'RepositoryAnchorId'
        */
-      powerDensityWperM2: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StackType'
+       *   display name: 'StackId'
        */
-      stackType: $PropertyDef<'string', 'nullable', 'single'>;
+      stackId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

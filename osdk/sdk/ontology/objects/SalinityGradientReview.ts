@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StackAssembly } from './StackAssembly.js';
-import type { DesignMarginRecord } from './DesignMarginRecord.js';
+import type { PlantFacility } from './PlantFacility.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +17,38 @@ import type {
 
 export namespace SalinityGradientReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designMarginPercent'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gibbsFreeEnergyKj'
     | 'governanceStatus'
-    | 'reviewerId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewerNotes'
+    | 'reviewStatus'
     | 'reviewTimestamp'
-    | 'reviewType'
+    | 'reviewTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly designMarginRecords: DesignMarginRecord.ObjectSet;
-    readonly stackAssemblies: StackAssembly.ObjectSet;
+    readonly coveredPlants: PlantFacility.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DesignMarginPercent'
+     *   display name: 'CreatedAt'
      */
-    readonly designMarginPercent: $PropType['double'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +70,33 @@ export namespace SalinityGradientReview {
     /**
      *   property status: active
      *
-     *   display name: 'GibbsFreeEnergyKj'
-     */
-    readonly gibbsFreeEnergyKj: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerNotes'
+     */
+    readonly reviewerNotes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +106,9 @@ export namespace SalinityGradientReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewType'
+     *   display name: 'ReviewTitle'
      */
-    readonly reviewType: $PropType['string'] | undefined;
+    readonly reviewTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface SalinityGradientReview extends $ObjectTypeDefinition {
     strictProps: SalinityGradientReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SalinityGradientReview';
-    description: 'Review record evaluating a salinity-gradient design against ADR constitutional constraints and design margins.';
+    description: 'Governed review record for a salinity-gradient power project, aggregating site, membrane, and stack evaluations.';
     displayName: 'Salinity Gradient Review';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface SalinityGradientReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      designMarginRecords: $ObjectMetadata.Link<DesignMarginRecord, true>;
-      stackAssemblies: $ObjectMetadata.Link<StackAssembly, true>;
+      coveredPlants: $ObjectMetadata.Link<PlantFacility, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +175,15 @@ export interface SalinityGradientReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DesignMarginPercent'
+       *   display name: 'CreatedAt'
        */
-      designMarginPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +205,33 @@ export interface SalinityGradientReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GibbsFreeEnergyKj'
-       */
-      gibbsFreeEnergyKj: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerId'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerNotes'
+       */
+      reviewerNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +241,9 @@ export interface SalinityGradientReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewType'
+       *   display name: 'ReviewTitle'
        */
-      reviewType: $PropertyDef<'string', 'nullable', 'single'>;
+      reviewTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

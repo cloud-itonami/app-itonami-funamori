@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MembraneAttestation } from './MembraneAttestation.js';
-import type { StackAssembly } from './StackAssembly.js';
+import type { PlantFacility } from './PlantFacility.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,7 @@ import type {
 
 export namespace SiteQualification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'drawSalinityGl'
     | 'egressPermitted'
@@ -25,18 +27,27 @@ export namespace SiteQualification {
     | 'executionMode'
     | 'feedSalinityGl'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'qualificationTimestamp'
+    | 'qualified'
+    | 'repositoryAnchorId'
     | 'siteName'
-    | 'totalMembraneAreaM2'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly membraneAttestations: MembraneAttestation.ObjectSet;
-    readonly stackAssemblies: StackAssembly.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly qualifiedPlants: PlantFacility.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +93,33 @@ export namespace SiteQualification {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'QualificationTimestamp'
      */
     readonly qualificationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'Qualified'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly qualified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalMembraneAreaM2'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalMembraneAreaM2: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SiteName'
+     */
+    readonly siteName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface SiteQualification extends $ObjectTypeDefinition {
     strictProps: SiteQualification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SiteQualification';
-    description: 'Qualification record for a salinity-gradient power generation site including source-pair hydrological data.';
+    description: 'Qualified river-sea source pair for salinity-gradient power generation, bound to ADR-2605265600 constitutional gates.';
     displayName: 'Site Qualification';
     icon: {
       type: 'blueprint';
@@ -148,19 +171,26 @@ export interface SiteQualification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      membraneAttestations: $ObjectMetadata.Link<MembraneAttestation, true>;
-      stackAssemblies: $ObjectMetadata.Link<StackAssembly, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      qualifiedPlants: $ObjectMetadata.Link<PlantFacility, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +236,33 @@ export interface SiteQualification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'QualificationTimestamp'
        */
       qualificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'Qualified'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      qualified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalMembraneAreaM2'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalMembraneAreaM2: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SiteName'
+       */
+      siteName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

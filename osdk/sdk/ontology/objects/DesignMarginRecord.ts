@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SalinityGradientReview } from './SalinityGradientReview.js';
+import type { StackAssembly } from './StackAssembly.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,38 @@ import type {
 
 export namespace DesignMarginRecord {
   export type PropertyKeys =
-    | 'adrReference'
+    | 'achievedPowerKw'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'evaluationTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'marginValue'
-    | 'pass'
-    | 'thresholdValue'
+    | 'marginRatio'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'theoreticalPowerKw'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly salinityGradientReview: $SingleLinkAccessor<SalinityGradientReview>;
+    readonly marginRecords: StackAssembly.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrReference'
+     *   display name: 'AchievedPowerKw'
      */
-    readonly adrReference: $PropType['string'] | undefined;
+    readonly achievedPowerKw: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +88,27 @@ export namespace DesignMarginRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MarginValue'
+     *   display name: 'MarginRatio'
      */
-    readonly marginValue: $PropType['double'] | undefined;
+    readonly marginRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Pass'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pass: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThresholdValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly thresholdValue: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TheoreticalPowerKw'
+     */
+    readonly theoreticalPowerKw: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface DesignMarginRecord extends $ObjectTypeDefinition {
     strictProps: DesignMarginRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DesignMarginRecord';
-    description: 'Recorded design margin evaluation against ADR-2605265600 constitutional throwing assertions.';
+    description: 'Evaluated design margin for a salinity-gradient system, comparing theoretical and achieved performance against ADR constraints.';
     displayName: 'Design Margin Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface DesignMarginRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      salinityGradientReview: $ObjectMetadata.Link<SalinityGradientReview, false>;
+      marginRecords: $ObjectMetadata.Link<StackAssembly, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,15 @@ export interface DesignMarginRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrReference'
+       *   display name: 'AchievedPowerKw'
        */
-      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      achievedPowerKw: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +223,27 @@ export interface DesignMarginRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MarginValue'
+       *   display name: 'MarginRatio'
        */
-      marginValue: $PropertyDef<'double', 'nullable', 'single'>;
+      marginRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Pass'
+       *   display name: 'OntologyVerificationState'
        */
-      pass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThresholdValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      thresholdValue: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TheoreticalPowerKw'
+       */
+      theoreticalPowerKw: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
