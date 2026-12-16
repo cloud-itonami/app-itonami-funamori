@@ -2,7 +2,7 @@
   "actionTypes": {
     "attest-membrane": {
       "apiName": "attest-membrane",
-      "description": "Create or update a membrane attestation record with constitutional compliance verification.",
+      "description": "Record membrane performance data and bind a SHA-256 validation digest to the attestation for governed execution.",
       "displayName": "Attest Membrane",
       "operations": [
         {
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "adrCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "AdrCompliant",
-          "required": false,
-          "typeClasses": []
-        },
         "attestationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "AttestationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "attested": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Attested",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -118,6 +127,15 @@
             }
           }
         },
+        "materialDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaterialDescription",
+          "required": true,
+          "typeClasses": []
+        },
         "membraneType": {
           "dataType": {
             "type": "string"
@@ -127,13 +145,31 @@
           "required": true,
           "typeClasses": []
         },
-        "saltRejectionPercent": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "powerDensityWpm2": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SaltRejectionPercent",
+          "displayName": "PowerDensityWpm2",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -153,15 +189,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "waterPermeability": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WaterPermeability",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.attest-membrane",
@@ -169,7 +196,7 @@
     },
     "commission-stack": {
       "apiName": "commission-stack",
-      "description": "Commission a new membrane stack assembly and set it operational.",
+      "description": "Mark a stack assembly as commissioned after all membrane attestations and design margins are verified.",
       "displayName": "Commission Stack",
       "operations": [
         {
@@ -178,13 +205,31 @@
         }
       ],
       "parameters": {
-        "commissionedTimestamp": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "commissionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CommissionedTimestamp",
+          "displayName": "CommissionTimestamp",
           "required": false,
+          "typeClasses": []
+        },
+        "commissioned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Commissioned",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -276,39 +321,39 @@
             }
           }
         },
-        "moduleCount": {
+        "membraneCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ModuleCount",
+          "displayName": "MembraneCount",
           "required": true,
           "typeClasses": []
         },
-        "operational": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Operational",
-          "required": false,
-          "typeClasses": []
-        },
-        "powerDensityWperM2": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "PowerDensityWperM2",
-          "required": true,
-          "typeClasses": []
-        },
-        "stackType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StackType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stackId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StackId",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "conduct-review": {
       "apiName": "conduct-review",
-      "description": "Execute a salinity-gradient design review against ADR constitutional constraints.",
+      "description": "Advance a salinity-gradient review through its lifecycle states with reviewer notes and status transitions.",
       "displayName": "Conduct Review",
       "operations": [
         {
@@ -345,21 +390,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "designMarginPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DesignMarginPercent",
           "required": true,
           "typeClasses": []
         },
@@ -408,15 +453,6 @@
             }
           }
         },
-        "gibbsFreeEnergyKj": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "GibbsFreeEnergyKj",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -452,6 +488,33 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "reviewTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -461,22 +524,22 @@
           "required": false,
           "typeClasses": []
         },
-        "reviewType": {
+        "reviewTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewType",
+          "displayName": "ReviewTitle",
           "required": true,
           "typeClasses": []
         },
-        "reviewerId": {
+        "reviewerNotes": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerId",
-          "required": false,
+          "displayName": "ReviewerNotes",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +566,7 @@
     },
     "connect-plant-grid": {
       "apiName": "connect-plant-grid",
-      "description": "Mark a plant facility as grid-connected after commissioning verification.",
+      "description": "Record grid interconnection for a plant facility, requiring all housed stacks to be commissioned.",
       "displayName": "Connect Plant to Grid",
       "operations": [
         {
@@ -512,13 +575,13 @@
         }
       ],
       "parameters": {
-        "constructionTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConstructionTimestamp",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -625,6 +688,24 @@
           },
           "description": "",
           "displayName": "GridConnected",
+          "required": true,
+          "typeClasses": []
+        },
+        "gridConnectionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GridConnectionTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -635,6 +716,15 @@
           "description": "",
           "displayName": "RatedCapacityKw",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +751,7 @@
     },
     "evaluate-design-margin": {
       "apiName": "evaluate-design-margin",
-      "description": "Compute and record a design margin evaluation against constitutional throwing assertions.",
+      "description": "Compute the margin ratio between theoretical and achieved power for a stack assembly per ADR formulas.",
       "displayName": "Evaluate Design Margin",
       "operations": [
         {
@@ -670,13 +760,22 @@
         }
       ],
       "parameters": {
-        "adrReference": {
+        "achievedPowerKw": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AchievedPowerKw",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrReference",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -777,30 +876,39 @@
             }
           }
         },
-        "marginValue": {
+        "marginRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MarginValue",
+          "displayName": "MarginRatio",
           "required": true,
           "typeClasses": []
         },
-        "pass": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Pass",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "thresholdValue": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "theoreticalPowerKw": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ThresholdValue",
+          "displayName": "TheoreticalPowerKw",
           "required": true,
           "typeClasses": []
         },
@@ -828,7 +936,7 @@
     },
     "qualify-site": {
       "apiName": "qualify-site",
-      "description": "Register or update a salinity-gradient power site qualification with source-pair hydrological parameters.",
+      "description": "Evaluate a river-sea source pair against ADR-2605265600 constitutional gates and mark the site as qualified or rejected.",
       "displayName": "Qualify Site",
       "operations": [
         {
@@ -837,6 +945,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -944,12 +1061,39 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "qualificationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "QualificationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "qualified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Qualified",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -960,15 +1104,6 @@
           "description": "",
           "displayName": "SiteName",
           "required": true,
-          "typeClasses": []
-        },
-        "totalMembraneAreaM2": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TotalMembraneAreaM2",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -996,117 +1131,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-funamori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DesignMarginRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,12 +1242,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "salinityGradientReview",
-          "cardinality": "ONE",
-          "displayName": "salinityGradientReview",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SalinityGradientReview.review-checks-design-margin.DesignMarginRecord",
-          "objectTypeApiName": "SalinityGradientReview",
+          "apiName": "marginRecords",
+          "cardinality": "MANY",
+          "displayName": "marginRecords",
+          "linkTypeRid": "ri.DesignMarginRecord.design-margin-for-stack.StackAssembly",
+          "objectTypeApiName": "StackAssembly",
           "status": "ACTIVE"
         }
       ],
@@ -1128,7 +1254,7 @@
         "aliases": [],
         "apiName": "DesignMarginRecord",
         "datasources": [],
-        "description": "Recorded design margin evaluation against ADR-2605265600 constitutional throwing assertions.",
+        "description": "Evaluated design margin for a salinity-gradient system, comparing theoretical and achieved performance against ADR constraints.",
         "displayName": "Design Margin Record",
         "icon": {
           "color": "#2D72D2",
@@ -1138,12 +1264,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "adrReference": {
+          "achievedPowerKw": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AchievedPowerKw",
+            "rid": "ri.DesignMarginRecord.achievedPowerKw",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrReference",
-            "rid": "ri.DesignMarginRecord.adrReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DesignMarginRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1222,36 +1360,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "marginValue": {
+          "marginRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MarginValue",
-            "rid": "ri.DesignMarginRecord.marginValue",
+            "displayName": "MarginRatio",
+            "rid": "ri.DesignMarginRecord.marginRatio",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pass": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Pass",
-            "rid": "ri.DesignMarginRecord.pass",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DesignMarginRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "thresholdValue": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DesignMarginRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "theoreticalPowerKw": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ThresholdValue",
-            "rid": "ri.DesignMarginRecord.thresholdValue",
+            "displayName": "TheoreticalPowerKw",
+            "rid": "ri.DesignMarginRecord.theoreticalPowerKw",
             "status": {
               "type": "active"
             },
@@ -1292,7 +1442,7 @@
     "MembraneAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1301,12 +1451,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "siteQualification",
-          "cardinality": "ONE",
-          "displayName": "siteQualification",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SiteQualification.site-has-membrane-attestation.MembraneAttestation",
-          "objectTypeApiName": "SiteQualification",
+          "apiName": "equippedStacks",
+          "cardinality": "MANY",
+          "displayName": "equippedStacks",
+          "linkTypeRid": "ri.MembraneAttestation.membrane-equipped-stack.StackAssembly",
+          "objectTypeApiName": "StackAssembly",
           "status": "ACTIVE"
         }
       ],
@@ -1314,7 +1463,7 @@
         "aliases": [],
         "apiName": "MembraneAttestation",
         "datasources": [],
-        "description": "Constitutional attestation record for a salinity-gradient membrane (PRO TFC or RED SPEEK) per ADR-2605265600.",
+        "description": "Attestation record for a forward-osmosis or reverse-electrodialysis membrane, validating material and performance against ADR specifications.",
         "displayName": "Membrane Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1324,24 +1473,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "adrCompliant": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AdrCompliant",
-            "rid": "ri.MembraneAttestation.adrCompliant",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "attestationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "AttestationTimestamp",
             "rid": "ri.MembraneAttestation.attestationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "attested": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Attested",
+            "rid": "ri.MembraneAttestation.attested",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MembraneAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1408,6 +1569,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "materialDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaterialDescription",
+            "rid": "ri.MembraneAttestation.materialDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "membraneType": {
             "dataType": {
               "type": "string"
@@ -1420,12 +1593,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "saltRejectionPercent": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MembraneAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "powerDensityWpm2": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SaltRejectionPercent",
-            "rid": "ri.MembraneAttestation.saltRejectionPercent",
+            "displayName": "PowerDensityWpm2",
+            "rid": "ri.MembraneAttestation.powerDensityWpm2",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MembraneAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1455,18 +1652,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "waterPermeability": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "WaterPermeability",
-            "rid": "ri.MembraneAttestation.waterPermeability",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MembraneAttestation",
@@ -1478,7 +1663,7 @@
     "PlantFacility": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1487,12 +1672,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "plantFacility",
+          "apiName": "qualifyingSites",
           "cardinality": "ONE",
-          "displayName": "plantFacility",
+          "displayName": "qualifyingSites",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StackAssembly.stack-hosted-by-plant.PlantFacility",
+          "linkTypeRid": "ri.SiteQualification.site-qualifies-plant.PlantFacility",
+          "objectTypeApiName": "SiteQualification",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "hostingPlant",
+          "cardinality": "ONE",
+          "displayName": "hostingPlant",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.StackAssembly.stack-housed-in-plant.PlantFacility",
           "objectTypeApiName": "StackAssembly",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "reviews",
+          "cardinality": "ONE",
+          "displayName": "reviews",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SalinityGradientReview.review-covers-plant.PlantFacility",
+          "objectTypeApiName": "SalinityGradientReview",
           "status": "ACTIVE"
         }
       ],
@@ -1500,7 +1703,7 @@
         "aliases": [],
         "apiName": "PlantFacility",
         "datasources": [],
-        "description": "Physical plant facility record housing stack assemblies and supporting infrastructure for salinity-gradient power generation.",
+        "description": "Physical plant facility housing stack assemblies and grid interconnection, representing the operational power-generation site.",
         "displayName": "Plant Facility",
         "icon": {
           "color": "#2D72D2",
@@ -1510,12 +1713,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "constructionTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ConstructionTimestamp",
-            "rid": "ri.PlantFacility.constructionTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PlantFacility.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1606,12 +1809,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gridConnectionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GridConnectionTimestamp",
+            "rid": "ri.PlantFacility.gridConnectionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PlantFacility.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ratedCapacityKw": {
             "dataType": {
               "type": "double"
             },
             "displayName": "RatedCapacityKw",
             "rid": "ri.PlantFacility.ratedCapacityKw",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PlantFacility.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1652,7 +1891,7 @@
     "SalinityGradientReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1661,19 +1900,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "stackAssemblies",
+          "apiName": "coveredPlants",
           "cardinality": "MANY",
-          "displayName": "stackAssemblies",
-          "linkTypeRid": "ri.SalinityGradientReview.review-evaluates-stack.StackAssembly",
-          "objectTypeApiName": "StackAssembly",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "designMarginRecords",
-          "cardinality": "MANY",
-          "displayName": "designMarginRecords",
-          "linkTypeRid": "ri.SalinityGradientReview.review-checks-design-margin.DesignMarginRecord",
-          "objectTypeApiName": "DesignMarginRecord",
+          "displayName": "coveredPlants",
+          "linkTypeRid": "ri.SalinityGradientReview.review-covers-plant.PlantFacility",
+          "objectTypeApiName": "PlantFacility",
           "status": "ACTIVE"
         }
       ],
@@ -1681,7 +1912,7 @@
         "aliases": [],
         "apiName": "SalinityGradientReview",
         "datasources": [],
-        "description": "Review record evaluating a salinity-gradient design against ADR constitutional constraints and design margins.",
+        "description": "Governed review record for a salinity-gradient power project, aggregating site, membrane, and stack evaluations.",
         "displayName": "Salinity Gradient Review",
         "icon": {
           "color": "#2D72D2",
@@ -1691,24 +1922,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SalinityGradientReview.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SalinityGradientReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "designMarginPercent": {
+          "createdAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "DesignMarginPercent",
-            "rid": "ri.SalinityGradientReview.designMarginPercent",
+            "displayName": "CreatedAt",
+            "rid": "ri.SalinityGradientReview.createdAt",
             "status": {
               "type": "active"
             },
@@ -1751,24 +1982,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gibbsFreeEnergyKj": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "GibbsFreeEnergyKj",
-            "rid": "ri.SalinityGradientReview.gibbsFreeEnergyKj",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.SalinityGradientReview.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SalinityGradientReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SalinityGradientReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.SalinityGradientReview.reviewStatus",
             "status": {
               "type": "active"
             },
@@ -1787,24 +2042,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewType": {
+          "reviewTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewType",
-            "rid": "ri.SalinityGradientReview.reviewType",
+            "displayName": "ReviewTitle",
+            "rid": "ri.SalinityGradientReview.reviewTitle",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerId": {
+          "reviewerNotes": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerId",
-            "rid": "ri.SalinityGradientReview.reviewerId",
+            "displayName": "ReviewerNotes",
+            "rid": "ri.SalinityGradientReview.reviewerNotes",
             "status": {
               "type": "active"
             },
@@ -1845,7 +2100,7 @@
     "SiteQualification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1854,19 +2109,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "membraneAttestations",
+          "apiName": "qualifiedPlants",
           "cardinality": "MANY",
-          "displayName": "membraneAttestations",
-          "linkTypeRid": "ri.SiteQualification.site-has-membrane-attestation.MembraneAttestation",
-          "objectTypeApiName": "MembraneAttestation",
+          "displayName": "qualifiedPlants",
+          "linkTypeRid": "ri.SiteQualification.site-qualifies-plant.PlantFacility",
+          "objectTypeApiName": "PlantFacility",
           "status": "ACTIVE"
         },
         {
-          "apiName": "stackAssemblies",
-          "cardinality": "MANY",
-          "displayName": "stackAssemblies",
-          "linkTypeRid": "ri.SiteQualification.site-qualifies-stack.StackAssembly",
-          "objectTypeApiName": "StackAssembly",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.funamori-salinity-gradient-to-repository-anchor.SiteQualification",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.funamori-salinity-gradient-to-canonical-parent.SiteQualification",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1874,7 +2139,7 @@
         "aliases": [],
         "apiName": "SiteQualification",
         "datasources": [],
-        "description": "Qualification record for a salinity-gradient power generation site including source-pair hydrological data.",
+        "description": "Qualified river-sea source pair for salinity-gradient power generation, bound to ADR-2605265600 constitutional gates.",
         "displayName": "Site Qualification",
         "icon": {
           "color": "#2D72D2",
@@ -1884,6 +2149,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SiteQualification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1968,6 +2245,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SiteQualification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "qualificationTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -1980,24 +2269,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "siteName": {
+          "qualified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SiteName",
-            "rid": "ri.SiteQualification.siteName",
+            "displayName": "Qualified",
+            "rid": "ri.SiteQualification.qualified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalMembraneAreaM2": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalMembraneAreaM2",
-            "rid": "ri.SiteQualification.totalMembraneAreaM2",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SiteQualification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "siteName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SiteName",
+            "rid": "ri.SiteQualification.siteName",
             "status": {
               "type": "active"
             },
@@ -2038,7 +2339,7 @@
     "StackAssembly": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2047,29 +2348,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "siteQualification",
+          "apiName": "membranes",
           "cardinality": "ONE",
-          "displayName": "siteQualification",
+          "displayName": "membranes",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SiteQualification.site-qualifies-stack.StackAssembly",
-          "objectTypeApiName": "SiteQualification",
+          "linkTypeRid": "ri.MembraneAttestation.membrane-equipped-stack.StackAssembly",
+          "objectTypeApiName": "MembraneAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "stackAssemblies",
+          "apiName": "housedStacks",
           "cardinality": "MANY",
-          "displayName": "stackAssemblies",
-          "linkTypeRid": "ri.StackAssembly.stack-hosted-by-plant.PlantFacility",
+          "displayName": "housedStacks",
+          "linkTypeRid": "ri.StackAssembly.stack-housed-in-plant.PlantFacility",
           "objectTypeApiName": "PlantFacility",
           "status": "ACTIVE"
         },
         {
-          "apiName": "salinityGradientReview",
+          "apiName": "marginSubject",
           "cardinality": "ONE",
-          "displayName": "salinityGradientReview",
+          "displayName": "marginSubject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SalinityGradientReview.review-evaluates-stack.StackAssembly",
-          "objectTypeApiName": "SalinityGradientReview",
+          "linkTypeRid": "ri.DesignMarginRecord.design-margin-for-stack.StackAssembly",
+          "objectTypeApiName": "DesignMarginRecord",
           "status": "ACTIVE"
         }
       ],
@@ -2077,7 +2378,7 @@
         "aliases": [],
         "apiName": "StackAssembly",
         "datasources": [],
-        "description": "Physical stack assembly record for RED or PRO membrane modules deployed at a qualified site.",
+        "description": "Physical stack assembly of membranes and spacers for a salinity-gradient power cell, tracking commissioning state.",
         "displayName": "Stack Assembly",
         "icon": {
           "color": "#2D72D2",
@@ -2087,12 +2388,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "commissionedTimestamp": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StackAssembly.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commissionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CommissionedTimestamp",
-            "rid": "ri.StackAssembly.commissionedTimestamp",
+            "displayName": "CommissionTimestamp",
+            "rid": "ri.StackAssembly.commissionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commissioned": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Commissioned",
+            "rid": "ri.StackAssembly.commissioned",
             "status": {
               "type": "active"
             },
@@ -2159,48 +2484,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "moduleCount": {
+          "membraneCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ModuleCount",
-            "rid": "ri.StackAssembly.moduleCount",
+            "displayName": "MembraneCount",
+            "rid": "ri.StackAssembly.membraneCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operational": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Operational",
-            "rid": "ri.StackAssembly.operational",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "powerDensityWperM2": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "PowerDensityWperM2",
-            "rid": "ri.StackAssembly.powerDensityWperM2",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stackType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StackType",
-            "rid": "ri.StackAssembly.stackType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StackAssembly.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StackAssembly.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stackId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StackId",
+            "rid": "ri.StackAssembly.stackId",
             "status": {
               "type": "active"
             },
@@ -2237,54 +2562,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "funamoriSalinityGradientGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "funamoriSalinityGradientGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.funamori-salinity-gradient-to-repository-anchor.SiteQualification",
+          "objectTypeApiName": "SiteQualification",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "funamoriSalinityGradientDomainItems",
+          "cardinality": "MANY",
+          "displayName": "funamoriSalinityGradientDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.funamori-salinity-gradient-to-canonical-parent.SiteQualification",
+          "objectTypeApiName": "SiteQualification",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiFunamori",
-    "description": "Ontology for marine-renewable salinity-gradient power generation (PRO and RED) covering membranes, sites, stacks, and constitutional ADR attestation gates.",
+    "description": "Governed ontology for marine-renewable salinity-gradient power generation (PRO and RED) covering site qualification, membrane attestation, stack assembly, plant commissioning, and design-margin evalua",
     "displayName": "Funamori Salinity-Gradient Power Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-funamori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

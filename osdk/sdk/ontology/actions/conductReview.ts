@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace conductReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    designMarginPercent: {
-      displayName: 'DesignMarginPercent';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,22 +41,34 @@ export namespace conductReview {
       nullable: false;
       type: 'string';
     };
-    gibbsFreeEnergyKj: {
-      displayName: 'GibbsFreeEnergyKj';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewerId: {
-      displayName: 'ReviewerId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerNotes: {
+      displayName: 'ReviewerNotes';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     reviewTimestamp: {
@@ -65,8 +77,8 @@ export namespace conductReview {
       nullable: true;
       type: 'timestamp';
     };
-    reviewType: {
-      displayName: 'ReviewType';
+    reviewTitle: {
+      displayName: 'ReviewTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +98,12 @@ export namespace conductReview {
   };
 
   /**
-   * Execute a salinity-gradient design review against ADR constitutional constraints.
+   * Advance a salinity-gradient review through its lifecycle states with reviewer notes and status transitions.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly designMarginPercent: ActionParam.PrimitiveType<'double'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +111,19 @@ export namespace conductReview {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gibbsFreeEnergyKj: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewerId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewerNotes: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly reviewTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly reviewType: ActionParam.PrimitiveType<'string'>;
+    readonly reviewTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace conductReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a salinity-gradient design review against ADR constitutional constraints.
+     * Advance a salinity-gradient review through its lifecycle states with reviewer notes and status transitions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductReview.Params,
@@ -132,29 +148,31 @@ export namespace conductReview {
 }
 
 /**
- * Execute a salinity-gradient design review against ADR constitutional constraints.
+ * Advance a salinity-gradient review through its lifecycle states with reviewer notes and status transitions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} designMarginPercent
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} gibbsFreeEnergyKj
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [reviewerId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerNotes
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [reviewTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} reviewType
+ * @param {ActionParam.PrimitiveType<"string">} reviewTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductReview extends ActionDefinition<conductReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductReview';
-    description: 'Execute a salinity-gradient design review against ADR constitutional constraints.';
+    description: 'Advance a salinity-gradient review through its lifecycle states with reviewer notes and status transitions.';
     displayName: 'Conduct Review';
     modifiedEntities: {
       SalinityGradientReview: {

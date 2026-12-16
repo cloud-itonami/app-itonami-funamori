@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SiteQualification } from './SiteQualification.js';
+import type { StackAssembly } from './StackAssembly.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,45 @@ import type {
 
 export namespace MembraneAttestation {
   export type PropertyKeys =
-    | 'adrCompliant'
     | 'attestationTimestamp'
+    | 'attested'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'materialDescription'
     | 'membraneType'
-    | 'saltRejectionPercent'
+    | 'ontologyVerificationState'
+    | 'powerDensityWpm2'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waterPermeability';
+    | 'validationDigest';
 
   export interface Links {
-    readonly siteQualification: $SingleLinkAccessor<SiteQualification>;
+    readonly equippedStacks: StackAssembly.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrCompliant'
-     */
-    readonly adrCompliant: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AttestationTimestamp'
      */
     readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Attested'
+     */
+    readonly attested: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +89,33 @@ export namespace MembraneAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'MaterialDescription'
+     */
+    readonly materialDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MembraneType'
      */
     readonly membraneType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SaltRejectionPercent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly saltRejectionPercent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PowerDensityWpm2'
+     */
+    readonly powerDensityWpm2: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +128,6 @@ export namespace MembraneAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaterPermeability'
-     */
-    readonly waterPermeability: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface MembraneAttestation extends $ObjectTypeDefinition {
     strictProps: MembraneAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MembraneAttestation';
-    description: 'Constitutional attestation record for a salinity-gradient membrane (PRO TFC or RED SPEEK) per ADR-2605265600.';
+    description: 'Attestation record for a forward-osmosis or reverse-electrodialysis membrane, validating material and performance against ADR specifications.';
     displayName: 'Membrane Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface MembraneAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      siteQualification: $ObjectMetadata.Link<SiteQualification, false>;
+      equippedStacks: $ObjectMetadata.Link<StackAssembly, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,21 @@ export interface MembraneAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrCompliant'
-       */
-      adrCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AttestationTimestamp'
        */
       attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Attested'
+       */
+      attested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +230,33 @@ export interface MembraneAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'MaterialDescription'
+       */
+      materialDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MembraneType'
        */
       membraneType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SaltRejectionPercent'
+       *   display name: 'OntologyVerificationState'
        */
-      saltRejectionPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PowerDensityWpm2'
+       */
+      powerDensityWpm2: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +269,6 @@ export interface MembraneAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaterPermeability'
-       */
-      waterPermeability: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.MembraneAttestation';
     status: 'ACTIVE';

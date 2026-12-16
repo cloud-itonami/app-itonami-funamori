@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace commissionStack {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    commissionedTimestamp: {
-      displayName: 'CommissionedTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    commissioned: {
+      displayName: 'Commissioned';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    commissionTimestamp: {
+      displayName: 'CommissionTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -47,26 +59,26 @@ export namespace commissionStack {
       nullable: false;
       type: 'string';
     };
-    moduleCount: {
-      displayName: 'ModuleCount';
+    membraneCount: {
+      displayName: 'MembraneCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    operational: {
-      displayName: 'Operational';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    powerDensityWperM2: {
-      displayName: 'PowerDensityWperM2';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    stackType: {
-      displayName: 'StackType';
+    stackId: {
+      displayName: 'StackId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,14 @@ export namespace commissionStack {
   };
 
   /**
-   * Commission a new membrane stack assembly and set it operational.
+   * Mark a stack assembly as commissioned after all membrane attestations and design margins are verified.
    */
   export interface Params {
-    readonly commissionedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly commissioned: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly commissionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +117,13 @@ export namespace commissionStack {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly moduleCount: ActionParam.PrimitiveType<'integer'>;
+    readonly membraneCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly operational?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly powerDensityWperM2: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stackType: ActionParam.PrimitiveType<'string'>;
+    readonly stackId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace commissionStack {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Commission a new membrane stack assembly and set it operational.
+     * Mark a stack assembly as commissioned after all membrane attestations and design margins are verified.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: commissionStack.Params,
@@ -132,29 +148,31 @@ export namespace commissionStack {
 }
 
 /**
- * Commission a new membrane stack assembly and set it operational.
+ * Mark a stack assembly as commissioned after all membrane attestations and design margins are verified.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [commissionedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} commissioned
+ * @param {ActionParam.PrimitiveType<"timestamp">} [commissionTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} moduleCount
- * @param {ActionParam.PrimitiveType<"boolean">} [operational]
- * @param {ActionParam.PrimitiveType<"double">} powerDensityWperM2
- * @param {ActionParam.PrimitiveType<"string">} stackType
+ * @param {ActionParam.PrimitiveType<"integer">} membraneCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} stackId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface commissionStack extends ActionDefinition<commissionStack.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'commissionStack';
-    description: 'Commission a new membrane stack assembly and set it operational.';
+    description: 'Mark a stack assembly as commissioned after all membrane attestations and design margins are verified.';
     displayName: 'Commission Stack';
     modifiedEntities: {
       StackAssembly: {
